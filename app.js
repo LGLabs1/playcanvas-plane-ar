@@ -166,20 +166,26 @@
     btnStartAr.disabled = true;
     setStatus('Starting AR...');
 
-    camera.camera.startXr(pc.XRTYPE_AR, pc.XRSPACE_LOCALFLOOR, {
-      requiredFeatures: ['hit-test'],
-      optionalFeatures: ['dom-overlay'],
-      domOverlay: { root: document.body }
-    });
+    try {
+      await camera.camera.startXr(pc.XRTYPE_AR, pc.XRSPACE_LOCALFLOOR, {
+        requiredFeatures: ['hit-test']
+      });
+    } catch (e) {
+      setStatus('Failed to start AR: ' + e.message);
+      btnStartAr.disabled = false;
+      return;
+    }
   });
 
   camera.camera.on('start', () => {
+    document.getElementById('ui').style.display = 'block';
     setControlsEnabled(true);
-    setStatus('AR started. Looking for surfaces...');
+    setStatus('AR started. Move phone to find surface...');
     startHitTest();
   });
 
   camera.camera.on('end', () => {
+    document.getElementById('ui').style.display = 'block';
     setControlsEnabled(false);
     btnStartAr.disabled = false;
     reticle.enabled = false;
@@ -187,7 +193,7 @@
     lastHitPosition = null;
     lastHitRotation = null;
     stopHitTest();
-    setStatus('AR ended.');
+    setStatus('AR ended. Tap Start AR to try again.');
   });
 
   app.on('update', (dt) => {
