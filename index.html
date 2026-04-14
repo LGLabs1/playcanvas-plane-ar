@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>PlayCanvas WebXR Plane Tracking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ui">
+    <div id="panel">
+      <div id="title">Plane Tracking AR (WebXR)</div>
+      <div id="status">Ready.</div>
+      <div id="help">Tap <b>Start AR</b>. Move your phone to detect a surface. A reticle will appear. Tap anywhere to move the object.</div>
+      <div id="buttons">
+        <button id="startAr">Start AR</button>
+        <button id="toggleSpin" disabled>Spin: Off</button>
+        <button id="toggleBounce" disabled>Bounce: Off</button>
+        <button id="changeColor" disabled>Change Color</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="application-canvas"></canvas>
+
+  <script src="https://code.playcanvas.com/playcanvas-stable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
